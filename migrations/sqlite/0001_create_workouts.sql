@@ -1,0 +1,10 @@
+CREATE TABLE workouts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    workout_date TEXT NOT NULL,
+    exercise TEXT NOT NULL,
+    sets INTEGER NOT NULL CHECK (sets BETWEEN 1 AND 100),
+    reps INTEGER NOT NULL CHECK (reps BETWEEN 1 AND 1000),
+    weight_kg REAL NOT NULL DEFAULT 0 CHECK (weight_kg >= 0),
+    note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+)

@@ -1,0 +1,10 @@
+CREATE TABLE workouts (
+    id SERIAL PRIMARY KEY,
+    workout_date DATE NOT NULL,
+    exercise VARCHAR(100) NOT NULL,
+    sets INTEGER NOT NULL CHECK (sets BETWEEN 1 AND 100),
+    reps INTEGER NOT NULL CHECK (reps BETWEEN 1 AND 1000),
+    weight_kg NUMERIC(6,2) NOT NULL DEFAULT 0 CHECK (weight_kg >= 0),
+    note VARCHAR(500) NOT NULL DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+)
